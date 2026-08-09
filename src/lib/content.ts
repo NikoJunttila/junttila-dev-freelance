@@ -231,7 +231,7 @@ export const COPY: Record<Lang, Copy> = {
       price: '+100€ kerralla',
       body: 'Pystytän sinulle omaan pilveen ja näytän käytön. Sen jälkeen et maksa minulle senttiäkään.'
     },
-    workH: 'Tehtyjä projecteja',
+    workH: 'Tehtyjä projekteja',
     aboutH: 'Tervehdys, olen Niko',
     aboutBody1:
       'Olen tehnyt web-kehitystä yli kuusi vuotta monenlaisissa projekteissa. Yksi asia on toistunut: projektit kasvavat monimutkaisemmiksi kuin niiden tarvitsisi, ja yksinkertaiset asiat selitetään vaikealla tavalla, joskus hinnan oikeuttamiseksi, joskus saadakseen homman kuulostamaan vaikeammalta kuin se on.',
