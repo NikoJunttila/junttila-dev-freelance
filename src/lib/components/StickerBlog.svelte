@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime';
 	import type { Copy } from '$lib/content';
 	import { theme as th } from '$lib/content';
 	import StickerSection from './StickerSection.svelte';
@@ -23,7 +24,7 @@
 	>
 		{#each t.blog as b, i (b.t)}
 			<a
-				href="/blog/{b.slug}"
+				href={localizeHref(`/blog/${b.slug}`)}
 				class="jd-card-hover jd-link"
 				style:background={th.paper}
 				style:border="2.5px solid {th.ink}"

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { COPY, theme as th, type Lang } from '$lib/content';
-	import { getLocale } from '$lib/paraglide/runtime';
+	import { getLocale, localizeHref } from '$lib/paraglide/runtime';
 	import LangSwitch from '$lib/components/LangSwitch.svelte';
 	import FloatSticker from '$lib/components/FloatSticker.svelte';
 
@@ -126,7 +126,7 @@
 	>
 		<div style:display="flex" style:align-items="center" style:gap="14px">
 			<a
-				href="/"
+				href={localizeHref('/')}
 				class="jd-link"
 				style:display="flex"
 				style:align-items="center"
@@ -145,7 +145,7 @@
 				/>
 			</a>
 			<a
-				href="/"
+				href={localizeHref('/')}
 				class="jd-back-home"
 				style:display="inline-flex"
 				style:align-items="center"
@@ -167,7 +167,7 @@
 		<div style:display="flex" style:gap="14px" style:align-items="center">
 			<LangSwitch {lang} />
 			<a
-				href="/#contact"
+				href={localizeHref('/') + '#contact'}
 				class="jd-btn"
 				style:background={th.ink}
 				style:color={th.paper}
@@ -360,7 +360,7 @@
 
 			{#if showCta}
 				<a
-					href="/#contact"
+					href={localizeHref('/') + '#contact'}
 					class="jd-btn jd-cta-pulse"
 					style:display="inline-block"
 					style:margin-top="14px"

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Lang } from '$lib/content';
+	import { LANGS, type Lang } from '$lib/content';
 	import type { Pathname } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { localizeHref } from '$lib/paraglide/runtime';
 
 	let { lang }: { lang: Lang } = $props();
-	const langs: Lang[] = ['fi', 'en'];
+	const langs = LANGS;
 </script>
 
 <div
@@ -30,6 +30,7 @@
 			style:color={lang === l ? '#fff' : '#1a1a1a'}
 			style:text-transform="uppercase"
 			style:text-decoration="none"
+			hreflang={l}
 			aria-current={lang === l ? 'page' : undefined}
 		>
 			{l}

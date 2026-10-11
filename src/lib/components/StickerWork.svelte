@@ -14,9 +14,9 @@
 	const total = PORTFOLIO.length;
 	const current = $derived(PORTFOLIO[index]);
 
-	const visitCta = $derived(lang === 'fi' ? 'Vieraile sivulla' : 'Visit site');
-	const prevLabel = $derived(lang === 'fi' ? 'Edellinen työ' : 'Previous work');
-	const nextLabel = $derived(lang === 'fi' ? 'Seuraava työ' : 'Next work');
+	const visitCta = $derived(t.ui.visitSite);
+	const prevLabel = $derived(t.ui.prevWork);
+	const nextLabel = $derived(t.ui.nextWork);
 	const counter = $derived(`${index + 1} / ${total}`);
 
 	let tick = $state(0);

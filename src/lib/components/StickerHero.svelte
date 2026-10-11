@@ -22,7 +22,7 @@
 		style:top="60px"
 		style:transform="rotate(8deg)"
 	>
-		<FloatSticker color={th.coral} text="200€" />
+		<FloatSticker color={th.coral} text={t.hero.stickers[0]} />
 	</div>
 	<div
 		class="jd-hero-stickers"
@@ -31,7 +31,7 @@
 		style:top="200px"
 		style:transform="rotate(-6deg)"
 	>
-		<FloatSticker color={th.mint} text="500€" />
+		<FloatSticker color={th.mint} text={t.hero.stickers[1]} />
 	</div>
 	<div
 		class="jd-hero-stickers"
@@ -40,7 +40,7 @@
 		style:top="340px"
 		style:transform="rotate(4deg)"
 	>
-		<FloatSticker color={th.sun} text="hei!" />
+		<FloatSticker color={th.sun} text={t.hero.stickers[2]} />
 	</div>
 
 	<div

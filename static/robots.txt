@@ -1,3 +1,5 @@
-# allow crawling everything by default
 User-agent: *
-Disallow:
+Disallow: /demo
+Disallow: /api/
+
+Sitemap: https://junttila.dev/sitemap.xml

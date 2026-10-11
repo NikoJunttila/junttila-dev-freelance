@@ -26,7 +26,7 @@
 		return tt.portfolioId ? PORTFOLIO.find((p) => p.id === tt.portfolioId) : undefined;
 	}
 
-	const visitCta = $derived(lang === 'fi' ? 'Katso sivu' : 'View site');
+	const visitCta = $derived(t.ui.viewSite);
 </script>
 
 <div id="testimonials" class="jd-section" style:background={th.bgAlt}>

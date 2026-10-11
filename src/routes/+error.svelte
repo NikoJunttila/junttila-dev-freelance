@@ -1,12 +1,19 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { theme as th } from '$lib/content';
-	import { getLocale } from '$lib/paraglide/runtime';
+	import { getLocale, localizeHref } from '$lib/paraglide/runtime';
 
-	const lang = $derived(getLocale() === 'fi' ? 'fi' : 'en');
+	const lang = $derived(getLocale());
 
 	const t = $derived(
-		lang === 'fi'
+		lang === 'sv'
+			? {
+					title: 'Hoppsan',
+					body: 'Sidan sprang iväg. En kattunge bestämde att det inte finns något att se här.',
+					home: 'Tillbaka till startsidan',
+					seo: 'Sidan hittades inte · junttila.dev'
+				}
+			: lang === 'fi'
 			? {
 					title: 'Hupsis',
 					body: 'Sivu karkasi mukaan. Kissanpentu päätti, että täällä ei ole mitään nähtävää.',
@@ -347,7 +354,7 @@
 		</p>
 
 		<a
-			href="/"
+			href={localizeHref('/')}
 			style:background={th.coral}
 			style:color={th.paper}
 			style:border="2.5px solid {th.ink}"

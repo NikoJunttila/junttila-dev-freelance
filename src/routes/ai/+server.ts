@@ -31,7 +31,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
     throw error(400, 'invalid_json');
   }
 
-  const locale = payload.locale === 'fi' ? 'fi' : 'en';
+  const locale = payload.locale === 'fi' || payload.locale === 'sv' ? payload.locale : 'en';
   const today = new Date().toISOString().slice(0, 10);
 
   const messages = payload.messages;

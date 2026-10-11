@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import { COPY, theme as th, type Lang } from '$lib/content';
+	import { COPY, CONTACT, SITE_URL, theme as th, type Lang } from '$lib/content';
 	import { getLocale } from '$lib/paraglide/runtime';
+	import Seo from '$lib/components/Seo.svelte';
 	import StickerNav from '$lib/components/StickerNav.svelte';
 	import StickerHero from '$lib/components/StickerHero.svelte';
 	import StickerServices from '$lib/components/StickerServices.svelte';
@@ -14,27 +14,36 @@
 
 	const lang = $derived(getLocale() as Lang);
 	const t = $derived(COPY[lang]);
-	const ogUrl = $derived(page.url.origin + page.url.pathname);
-	const ogImage = $derived(page.url.origin + '/og-image.svg');
+
+	// Structured data so Google can show the business in local results.
+	const jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'ProfessionalService',
+			name: 'junttila.dev',
+			description: t.seo.description,
+			url: SITE_URL,
+			image: `${SITE_URL}/junttila_dev_embed.png`,
+			email: CONTACT.email,
+			telephone: CONTACT.phoneClean,
+			founder: { '@type': 'Person', name: 'Niko Junttila' },
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Kokkola',
+				addressRegion: 'Keski-Pohjanmaa',
+				addressCountry: 'FI'
+			},
+			areaServed: ['Kokkola', 'Keski-Pohjanmaa', 'Finland'],
+			availableLanguage: ['fi', 'sv', 'en'],
+			priceRange: '€€'
+		})
+	);
 </script>
 
+<Seo {lang} title={t.seo.title} description={t.seo.description} />
+
 <svelte:head>
-	<title>{t.seo.title}</title>
-	<meta name="description" content={t.seo.description} />
-	<link rel="canonical" href={ogUrl} />
-
-	<meta property="og:type" content="website" />
-	<meta property="og:locale" content={lang === 'fi' ? 'fi_FI' : 'en_US'} />
-	<meta property="og:url" content={ogUrl} />
-	<meta property="og:title" content={t.seo.title} />
-	<meta property="og:description" content={t.seo.description} />
-	<meta property="og:image" content={ogImage} />
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={t.seo.title} />
-	<meta name="twitter:description" content={t.seo.description} />
-	<meta name="twitter:image" content={ogImage} />
-
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 	<style>
 		html {
 			scroll-behavior: smooth;
@@ -58,6 +67,6 @@
 		<StickerProcess {t} />
 		<StickerTestimonials {t} {lang} />
 		<!-- <StickerBlog {t} /> -->
-		<StickerContact {t} />
+		<StickerContact {t} {lang} />
 	</div>
 </main>

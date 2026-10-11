@@ -1,10 +1,11 @@
 <script lang="ts">
 	import type { Copy } from '$lib/content';
-	import { CONTACT, theme as th } from '$lib/content';
+	import { CONTACT, localePrefix, theme as th, type Lang } from '$lib/content';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 
-	let { t }: { t: Copy } = $props();
+	let { t, lang }: { t: Copy; lang: Lang } = $props();
+	const prefix = $derived(localePrefix(lang));
 
 	let submitting = $state(false);
 
@@ -230,6 +231,18 @@
 					</div>
 				{/if}
 
+				<div
+					style:font-family={th.body}
+					style:font-size="12px"
+					style:color={th.inkSoft}
+					style:line-height="1.4"
+				>
+					{t.contactForm.privacyNote}
+					<a href="{prefix}/tietosuoja" style:color={th.ink} style:font-weight="700"
+						>{t.footerLinks.privacy}</a
+					>
+				</div>
+
 				<button
 					type="submit"
 					disabled={submitting}
@@ -325,7 +338,13 @@
 		style:color={th.paper}
 		style:font-weight="600"
 	>
-		<div>{t.footer}</div>
+		<div style:display="flex" style:gap="18px" style:flex-wrap="wrap" style:align-items="center">
+			<span>{t.footer}</span>
+			<a href="{prefix}/tietosuoja" class="jd-text-link" style:color={th.paper}>{t.footerLinks.privacy}</a>
+			<a href="{prefix}/nettisivut-kokkola" class="jd-text-link" style:color={th.paper}
+				>{t.footerLinks.local}</a
+			>
+		</div>
 		<div
 			style:display="flex"
 			style:gap="24px"

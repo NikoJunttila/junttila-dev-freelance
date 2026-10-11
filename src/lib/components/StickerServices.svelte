@@ -328,11 +328,11 @@
 		style:border="2.5px solid {th.ink}"
 		style:box-shadow="6px 7px 0 {th.ink}"
 		style:display="grid"
-		style:grid-template-columns="1.2fr 1fr 1fr"
+		style:grid-template-columns="1.2fr 1fr 1fr 1fr"
 		style:gap="22px"
-		style:align-items="center"
+		style:align-items="stretch"
 	>
-		<div>
+		<div style:align-self="center">
 			<div
 				style:font-family={th.display}
 				style:font-size="32px"
@@ -351,22 +351,24 @@
 				{t.hostingBody}
 			</div>
 		</div>
-		{#each [t.hostingA, t.hostingB] as h (h.title)}
+		{#each t.hostingPlans as h (h.title)}
 			<div
 				style:padding="18px"
-				style:background={th.paper}
+				style:background={h.featured ? th.sun : th.paper}
 				style:border-radius="14px"
 				style:border="2px solid {th.ink}"
+				style:box-shadow={h.featured ? `4px 4px 0 ${th.ink}` : 'none'}
+				style:height="100%"
 			>
 				<div
 					style:font-family={th.body}
 					style:font-size="11px"
 					style:letter-spacing="1.5px"
 					style:text-transform="uppercase"
-					style:color={th.inkSoft}
+					style:color={th.ink}
 					style:font-weight="800"
 				>
-					{h.title}
+					{h.title}{h.featured ? ' ★' : ''}
 				</div>
 				<div
 					style:font-family={th.display}
@@ -387,5 +389,97 @@
 				</div>
 			</div>
 		{/each}
+		<div
+			class="jd-hosting-diy"
+			style:grid-column="1 / -1"
+			style:font-family={th.body}
+			style:font-size="13px"
+			style:color={th.ink}
+			style:font-weight="600"
+		>
+			{t.hostingDiy}
+		</div>
 	</div>
+
+	<!-- Free website check-up (lead magnet) -->
+	<div
+		id="site-check"
+		class="jd-sitecheck"
+		style:margin-top="36px"
+		style:background={th.paper}
+		style:border="2.5px dashed {th.ink}"
+		style:border-radius="22px"
+		style:padding="28px 32px"
+		style:display="flex"
+		style:gap="24px"
+		style:align-items="center"
+		style:justify-content="space-between"
+		style:flex-wrap="wrap"
+	>
+		<div style:flex="1 1 420px">
+			<span
+				style:display="inline-block"
+				style:background={th.mint}
+				style:border="2px solid {th.ink}"
+				style:border-radius="99px"
+				style:padding="3px 12px"
+				style:font-family={th.mono}
+				style:font-size="11px"
+				style:font-weight="800"
+				style:text-transform="uppercase"
+				style:letter-spacing="1px"
+			>
+				{t.siteCheck.kicker}
+			</span>
+			<div
+				style:font-family={th.display}
+				style:font-size="30px"
+				style:line-height="1.1"
+				style:margin-top="10px"
+			>
+				{t.siteCheck.title}
+			</div>
+			<p
+				style:font-family={th.body}
+				style:font-size="14px"
+				style:line-height="1.55"
+				style:color={th.inkSoft}
+				style:margin="8px 0 0"
+			>
+				{t.siteCheck.body}
+			</p>
+		</div>
+		<a
+			href="#contact"
+			data-prefill={t.siteCheck.prefill}
+			onclick={() => {
+				const el = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+				if (el && !el.value) el.value = t.siteCheck.prefill;
+			}}
+			class="jd-btn jd-shadow-ink"
+			style:background={th.coral}
+			style:color={th.paper}
+			style:border="2.5px solid {th.ink}"
+			style:border-radius="99px"
+			style:padding="14px 24px"
+			style:font-family={th.body}
+			style:font-weight="800"
+			style:font-size="15px"
+			style:box-shadow="4px 4px 0 {th.ink}"
+			style:text-decoration="none"
+			style:white-space="nowrap"
+		>
+			{t.siteCheck.cta} →
+		</a>
+	</div>
+
+	<p
+		style:margin-top="22px"
+		style:font-family={th.body}
+		style:font-size="13px"
+		style:color={th.inkSoft}
+		style:font-weight="600"
+	>
+		{t.vatNote}
+	</p>
 </div>

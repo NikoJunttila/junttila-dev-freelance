@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { localizeHref } from '$lib/paraglide/runtime';
 	import type { Copy, Lang } from '$lib/content';
 	import { theme as th } from '$lib/content';
 	import LangSwitch from './LangSwitch.svelte';
@@ -60,7 +61,7 @@
 		</div>
 		<div style:display="flex" style:align-items="center" style:gap="14px">
 			<a
-				href="/ai"
+				href={localizeHref('/ai')}
 				class="jd-nav-ai"
 				style:display="inline-flex"
 				style:align-items="center"
