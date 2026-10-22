@@ -214,7 +214,6 @@ export const COPY: Record<Lang, Copy> = {
         body: 'Kaksi vaihtoehtoa: WooCommerce, jota voit itse muokata helposti, tai räätälöity kauppa Vendure-pohjalla, joka on nopeampi ja taipuu tarpeisiisi paremmin.',
         bullets: ['Maksunvälitys', 'Toimituslogiikka', 'Varaston hallinta'],
         examples: [
-          { label: 'woo.junttila.dev (WooCommerce)', url: 'https://woo.junttila.dev/' },
           { label: 'store.junttila.dev (räätälöity / Vendure)', url: 'https://store.junttila.dev/' }
         ]
       },
